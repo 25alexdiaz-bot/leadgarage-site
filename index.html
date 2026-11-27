@@ -11,6 +11,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <title>LeadGarage — The CRM for Trades</title>
+  <meta name="description" content="LeadGarage is the simple CRM for field-service businesses: customers, follow-ups, one-off and recurring jobs, paid and unpaid invoices, and a dashboard that shows how your business is really doing." />
+  <link rel="canonical" href="https://www.getleadgarage.com/" />
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LeadGarage" />
+  <meta property="og:title" content="LeadGarage — The CRM for Trades" />
+  <meta property="og:description" content="Customers, scheduling, billing, and real-time business dashboards in one place — built for pest control, lawn care, and exterior-service pros." />
+  <meta property="og:url" content="https://www.getleadgarage.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LeadGarage — The CRM for Trades" />
+  <meta name="twitter:description" content="Customers, scheduling, billing, and business dashboards in one place — built for field-service pros." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LeadGarage",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://www.getleadgarage.com/",
+    "description": "A CRM for field-service businesses: customer records, follow-up notes, one-off and recurring scheduling, paid and unpaid invoices, and customizable business dashboards."
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -58,6 +80,16 @@
     button { font: inherit; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .page { min-height: 100vh; }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--ink); color: var(--bg-raised); font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    .nav-shell { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); transition: box-shadow .2s ease; }
+    .nav-shell.scrolled { box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .new-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raised); color: var(--ink); font-size: .84rem; font-weight: 600; text-decoration: none; transition: border-color .2s ease; }
+    .new-pill:hover { border-color: var(--accent); }
+    .new-pill b { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #06111b; font-size: .72rem; letter-spacing: .02em; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
     .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
     .site-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
     .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 1.7rem; line-height: 1; letter-spacing: -.035em; font-weight: 760; }
@@ -67,7 +99,8 @@
     .garage-logo .door { fill: var(--accent); }
     .garage-logo .slat { stroke: var(--bg-raised); stroke-width: 2; }
     .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 600; }
+    .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+    .login-link, .nav-cta { white-space: nowrap; }
     .nav-links a:hover { color: var(--accent-deep); }
     .login-link { border: 0; padding: 8px 0; background: transparent; color: var(--ink); font-size: .92rem; font-weight: 700; cursor: pointer; }
     .login-link:hover { color: var(--accent-deep); }
@@ -245,6 +278,47 @@
     .invoice-filter-line { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-top: 1px solid #d8dee5; border-bottom: 2px solid #202429; background: white; font-size: .56rem; }
     .invoice-filter-line span:last-child { color: #004fb8; font-weight: 750; }
 
+    .reports { padding: var(--section-pad) 0; }
+    .reports-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+    .reports-copy h2 { font-size: var(--h2); letter-spacing: -.025em; margin-bottom: 20px; }
+    .reports-copy .lead { color: var(--muted); font-size: 1.08rem; margin: 0 0 22px; max-width: 540px; }
+    .reports-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+    .reports-list li { position: relative; padding-left: 26px; color: var(--muted); font-size: .96rem; }
+    .reports-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+    .reports-list strong { color: var(--ink); }
+    .reports-callout { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); background: var(--bg-raised); font-size: .92rem; color: var(--muted); }
+    .reports-callout svg { color: var(--accent-deep); margin-top: 2px; }
+    .reports-callout strong { color: var(--ink); }
+    .reports-visual { transform: rotate(-.6deg); }
+    .dash-mock { overflow: hidden; border-radius: 12px; background: #f3f5f7; color: #202429; border: 1px solid #cdd5de; box-shadow: var(--shadow); }
+    .product-stage .dash-mock { box-shadow: 0 14px 34px rgba(0,0,0,.14); border: 0; }
+    .product-stage .dm-tile.wide:last-child { display: none; }
+    .dash-mock-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; background: #fff; border-bottom: 1px solid #cdd5de; }
+    .dash-mock-head strong { display: block; font-size: .8rem; }
+    .dash-mock-head small { display: block; color: #606a75; font-size: .56rem; }
+    .dash-mock-btn { padding: 6px 10px; border: 1px solid #cdd5de; border-radius: 6px; background: #e8edf2; font-size: .56rem; font-weight: 700; }
+    .dash-mock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 11px; }
+    .dm-tile { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 11px 12px; border: 1px solid #d8dee5; border-radius: 8px; background: #fff; }
+    .dm-tile.wide { grid-column: 1 / -1; }
+    .dm-title { color: #606a75; font-size: .56rem; font-weight: 700; }
+    .dm-value { font-size: 1.25rem; font-weight: 760; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .dm-sub { color: #606a75; font-size: .54rem; }
+    .dm-delta { font-size: .54rem; font-weight: 700; }
+    .dm-delta.up { color: #2f8a52; }
+    .dm-split { display: flex; gap: 14px; font-size: .56rem; color: #606a75; }
+    .dm-split b { display: block; color: #202429; font-size: 1.05rem; }
+    .dm-bar { display: flex; gap: 2px; height: 6px; margin-top: 3px; }
+    .dm-bar i { display: block; border-radius: 3px; background: #006fff; }
+    .dm-bar i + i { background: #cdd5de; }
+    .dm-chart { width: 100%; height: auto; display: block; margin-top: 4px; }
+    .dm-grid line { stroke: #e3e8ee; stroke-width: 1; }
+    .dm-line { fill: none; stroke: #006fff; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+    .dm-dots circle { fill: #006fff; stroke: #fff; stroke-width: 1.5; }
+    .dm-axis { display: flex; justify-content: space-between; color: #8a939d; font-size: .5rem; }
+    .dm-rank { display: grid; grid-template-columns: 82px 1fr 24px; align-items: center; gap: 8px; font-size: .56rem; }
+    .dm-rank i { display: block; height: 9px; border-radius: 0 4px 4px 0; background: #006fff; }
+    .dm-rank b { color: #606a75; text-align: right; font-weight: 700; }
+
     .features { background: var(--bg-raised); padding: var(--section-pad) 0; border-block: 1px solid var(--line); }
     .feature-ledger { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
     .feature { display: grid; grid-template-columns: 46px 1fr; gap: 18px; padding: 30px 34px 30px 0; border-bottom: 1px solid var(--line); }
@@ -337,11 +411,15 @@
       .workbench { transform: none; max-width: 720px; }
       .section-head { grid-template-columns: 1fr; gap: 18px; }
       .workflow-grid { grid-template-columns: 1fr; }
-      .workflow-nav { grid-template-columns: repeat(4, 1fr); gap: 0; }
+      .workflow-nav { grid-template-columns: repeat(5, 1fr); gap: 0; }
       .workflow-tab { grid-template-columns: 1fr; padding-right: 12px; border-bottom: 1px solid var(--line); }
       .workflow-tab small { display: none; }
       .difference-grid { gap: 34px; }
       .faq-grid { gap: 40px; }
+      .nav-links { gap: 16px; }
+      .nav-links a[href="#faq"] { display: none; }
+      .reports-grid { grid-template-columns: 1fr; }
+      .reports-visual { transform: none; max-width: 640px; }
       .closing-box { grid-template-columns: 1fr; align-items: start; }
     }
     @media (max-width: 680px) {
@@ -350,6 +428,7 @@
       .mobile-menu { display: block; }
       .nav-links { display: none; position: absolute; left: 14px; right: 14px; top: 58px; z-index: 30; background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px; box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; }
       .nav-links.open { display: flex; }
+      .nav-links a[href="#faq"] { display: block; }
       .nav-links a, .nav-links .login-link { padding: 12px; text-align: left; }
       h1 { font-size: clamp(3.4rem, 16vw, 5.5rem); }
       .hero { padding: 54px 0 72px; gap: 45px; }
@@ -374,7 +453,9 @@
       .actual-row { grid-template-columns: 28px minmax(0, 1fr); }
       .actual-total { display: none; }
       .trade-strip .wrap { align-items: flex-start; flex-direction: column; }
-      .workflow, .features, .difference, .faq { padding: 80px 0; }
+      .workflow, .features, .difference, .faq, .reports { padding: 80px 0; }
+      .dm-value { font-size: 1.05rem; }
+      .dm-rank { grid-template-columns: 70px 1fr 20px; }
       .workflow-nav { grid-template-columns: 1fr; }
       .workflow-tab { grid-template-columns: 28px 1fr; padding: 14px 0; }
       .workflow-tab small { display: block; }
@@ -403,23 +484,24 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="page" id="top">
-    <div class="wrap">
+    <div class="nav-shell" id="nav-shell"><div class="wrap">
       <nav class="site-nav" aria-label="Primary navigation">
         <a class="brand" href="#top" aria-label="LeadGarage home"><svg class="garage-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path class="roof" d="M3.5 14 18 4l14.5 10v18.5h-29Z"/><path class="door" d="M9 16.5h18v16H9Z"/><path class="slat" d="M9 22h18M9 27.5h18"/></svg><span>Lead<strong>Garage</strong></span></a>
         <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <div class="nav-links" id="nav-links"><a href="#workflow">Product</a><a href="#features">Features</a><a href="#fit">Who it’s for</a><button class="login-link" id="login-open" type="button">Log In</button><a class="nav-cta" href="#contact">Get launch updates</a></div>
+        <div class="nav-links" id="nav-links"><a href="#workflow">Product</a><a href="#reports">Reports</a><a href="#features">Features</a><a href="#faq">FAQ</a><button class="login-link" id="login-open" type="button">Log In</button><a class="nav-cta" href="#contact">Get launch updates</a></div>
       </nav>
-    </div>
+    </div></div>
 
-    <main>
+    <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Where leads get to work.</p>
+          <a class="new-pill" href="#reports"><b>NEW</b> Business dashboards are here <span aria-hidden="true">→</span></a>
           <h1 id="hero-title">Your leads shouldn’t die in a spreadsheet.</h1>
-          <p>LeadGarage gives field-service businesses one practical place to manage customers, follow-up notes, one-off and recurring work, billing, and the next move for every lead.</p>
-          <div class="hero-actions"><a class="button primary" href="#product">See the product <span aria-hidden="true">→</span></a><a class="button secondary" href="#contact">Get launch updates</a></div>
-          <div class="trust-line" aria-label="Product principles"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real logins, company-separated data</span><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Built for the work after the lead</span></div>
+          <p>LeadGarage is the simple CRM for field-service pros. Track every lead, book one-off and recurring jobs, know exactly who’s paid — and see how your business is doing at a glance.</p>
+          <div class="hero-actions"><a class="button primary" href="#workflow">Take the tour <span aria-hidden="true">→</span></a><a class="button secondary" href="#contact">Get launch updates</a></div>
+          <div class="trust-line" aria-label="Product principles"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Works on your phone and desktop</span><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Two-factor sign-in</span><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your data stays yours</span></div>
         </div>
 
         <div class="workbench" id="product" aria-label="LeadGarage customer workspace preview">
@@ -431,7 +513,8 @@
               <div class="rail-group"><div class="rail-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8" stroke="currentColor" stroke-width="2"/></svg>Customers</div><div class="rail-sub active"><span>All Customers</span><span>5</span></div><div class="rail-sub"><span>Leads</span><span>2</span></div><div class="rail-sub"><span>Active</span><span>3</span></div><div class="rail-sub"><span>Inactive</span><span>0</span></div><div class="rail-sub"><span>Archived</span><span>0</span></div></div>
               <div class="rail-group"><div class="rail-label">Services Scheduled</div><div class="rail-sub"><span>Calendar</span><span>6</span></div><div class="rail-sub"><span>All Services</span><span>6</span></div><div class="rail-sub"><span>Today</span><span>1</span></div><div class="rail-sub"><span>This Month</span><span>6</span></div><div class="rail-sub"><span>Completed</span><span>2</span></div></div>
               <div class="rail-group"><div class="rail-label">Invoices</div><div class="rail-sub"><span>Paid</span><span>2</span></div><div class="rail-sub"><span>Not Paid</span><span>4</span></div></div>
-              <div class="rail-group"><div class="rail-label">Settings</div><div class="rail-sub"><span>Services</span></div><div class="rail-sub"><span>Send Feedback</span></div></div>
+              <div class="rail-group"><div class="rail-label">Reports</div><div class="rail-sub"><span>Dashboards</span></div></div>
+              <div class="rail-group"><div class="rail-label">Settings</div><div class="rail-sub"><span>Services</span></div><div class="rail-sub"><span>Security</span></div></div>
               <div class="rail-account">Account · Change Password · Log Out</div>
             </aside>
             <div class="app-main">
@@ -448,32 +531,80 @@
         </div>
       </section>
 
-      <div class="trade-strip"><div class="wrap"><strong>Built for field service.</strong><div class="trade-list" aria-label="Supported field-service businesses"><span>Pest control</span><span>Lawn care</span><span>Exterior services</span></div></div></div>
+      <div class="trade-strip"><div class="wrap"><strong>Built for field service.</strong><div class="trade-list" aria-label="Field-service businesses LeadGarage fits"><span>Pest control</span><span>Lawn care</span><span>Pressure washing</span><span>Window &amp; gutter cleaning</span><span>Mosquito &amp; termite</span><span>Exterior services</span></div></div></div>
 
       <section class="workflow wrap" id="workflow" aria-labelledby="workflow-title">
-        <div class="section-head"><h2 id="workflow-title">From first contact to paid service.</h2><p>LeadGarage keeps customer details, automatic lead status, schedules, billing, and follow-up notes connected in the same working system.</p></div>
+        <div class="section-head"><h2 id="workflow-title">From first call to paid job.</h2><p>Customers, lead status, the schedule, billing, notes, and your numbers all live in one place — so nothing slips through the cracks between the phone call and the payment.</p></div>
         <div class="workflow-grid">
           <div class="workflow-nav" role="tablist" aria-label="Product views">
             <button class="workflow-tab" type="button" role="tab" aria-selected="true" aria-controls="stage-view" data-view="customers"><span class="num">01</span><span><strong>Run the customer list</strong><small>Search every customer; filter and sort only when you need to.</small></span></button>
             <button class="workflow-tab" type="button" role="tab" aria-selected="false" aria-controls="stage-view" data-view="calendar"><span class="num">02</span><span><strong>Schedule the service</strong><small>Book one-off or recurring work and see it by day or month.</small></span></button>
             <button class="workflow-tab" type="button" role="tab" aria-selected="false" aria-controls="stage-view" data-view="record"><span class="num">03</span><span><strong>Keep the full history</strong><small>Contact details, property info, notes, services, and payments stay together.</small></span></button>
-            <button class="workflow-tab" type="button" role="tab" aria-selected="false" aria-controls="stage-view" data-view="billing"><span class="num">04</span><span><strong>Know what’s paid</strong><small>Separate Paid and Not Paid work with totals and date filters.</small></span></button>
+            <button class="workflow-tab" type="button" role="tab" aria-selected="false" aria-controls="stage-view" data-view="billing"><span class="num">04</span><span><strong>Know what’s paid</strong><small>Paid and Not Paid invoices with totals, so you know who still owes you.</small></span></button>
+            <button class="workflow-tab" type="button" role="tab" aria-selected="false" aria-controls="stage-view" data-view="reports"><span class="num">05</span><span><strong>Know your numbers</strong><small>A dashboard of revenue, money owed, and new customers — your way.</small></span></button>
           </div>
           <div class="product-stage" id="stage-view" role="tabpanel" tabindex="0" aria-live="polite"></div>
         </div>
       </section>
 
-      <section class="features" id="features" aria-labelledby="features-title"><div class="wrap"><div class="section-head"><h2 id="features-title">The useful stuff. Nothing buried.</h2><p>A focused CRM for customer follow-up, service scheduling, payment tracking, and the daily work of a field-service team.</p></div><div class="feature-ledger"><article class="feature"><span class="feature-number">01</span><div><h3>Automatic lead status</h3><p>Scheduling sets Service Scheduled. Paid work becomes Paid Customer. Overdue unpaid work becomes Past Due. Cancel or delete the service and the lead returns to Contact Made.</p></div></article><article class="feature"><span class="feature-number">02</span><div><h3>One-off or recurring work</h3><p>Create one visit or monthly services for 1, 3, 6, 9, or 12 months—or choose a custom end date. Each visit keeps its own billing record.</p></div></article><article class="feature"><span class="feature-number">03</span><div><h3>Billing on every service</h3><p>Record the amount, Paid or Not Paid status, and payment method: Cash, Card, Check, Online, or Other.</p></div></article><article class="feature"><span class="feature-number">04</span><div><h3>Reports that match the work</h3><p>See Calendar, Today, This Month, and Completed service views, plus Paid and Not Paid invoice reports with totals and service-date filters.</p></div></article><article class="feature"><span class="feature-number">05</span><div><h3>Two kinds of notes</h3><p>Keep editable, internal-only Customer Notes pinned to the record and add dated Follow-Up Notes to the customer timeline.</p></div></article><article class="feature"><span class="feature-number">06</span><div><h3>Safer customer records</h3><p>Duplicate records are blocked. Archive and restore customers without losing their history. Real logins keep each company’s data separate.</p></div></article></div></div></section>
+      <section class="reports wrap" id="reports" aria-labelledby="reports-title">
+        <div class="reports-grid">
+          <div class="reports-copy reveal">
+            <p class="eyebrow">New · Reports → Dashboards</p>
+            <h2 id="reports-title">Know your numbers. No spreadsheet required.</h2>
+            <p class="lead">Your dashboard turns the jobs you’re already logging into a live picture of the business. Open it in the morning and know where you stand before the first truck rolls.</p>
+            <ul class="reports-list">
+              <li><strong>Revenue this month</strong> — and whether you’re ahead of last month</li>
+              <li><strong>Money owed to you</strong>, including exactly what’s past due</li>
+              <li><strong>Paid vs. not paid</strong> invoices at a glance</li>
+              <li><strong>New customers</strong> this month, plus a 12-month trend</li>
+              <li><strong>Where customers come from</strong> — referrals, Google, Nextdoor, yard signs</li>
+              <li><strong>Revenue by service</strong>, top customers, and average job value</li>
+              <li><strong>What’s on the books</strong> this week and jobs completed this month</li>
+            </ul>
+            <div class="reports-callout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><path d="M17.5 14v7M14 17.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><strong>Make it yours.</strong> Choose from 16 tiles — add, remove, and reorder them in a couple of taps. Everyone on your team gets their own layout.</div></div>
+          </div>
+          <div class="reports-visual reveal" id="dash-mock-slot" aria-label="Example LeadGarage dashboard"></div>
+        </div>
+      </section>
 
-      <section class="difference wrap" id="fit" aria-labelledby="difference-title"><div class="difference-grid"><div><h2 id="difference-title">Built like a workbench, not a cockpit.</h2><p class="lead">Field-service teams need one reliable place to know who called, what the property needs, what is scheduled, and whether the work was paid.</p><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Made for field-service operations</strong><p>Pest control, lawn care, and exterior-service teams can work from the same customer-centered system.</p></div></div><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Less manual status chasing</strong><p>Lead status reacts to scheduled, cancelled, deleted, paid, and past-due service activity.</p></div></div><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Customer context stays intact</strong><p>Residential or commercial, one visit or a recurring series—the record carries contact, property, note, service, and billing history.</p></div></div></div><aside class="job-card" aria-label="LeadGarage workflow summary"><span class="label">A cleaner daily loop</span><blockquote>Every lead has a next move. Every service has a payment state.</blockquote><div class="job-flow"><div class="job-step"><span>01</span><strong>Find the customer</strong></div><div class="job-step"><span>02</span><strong>Record the follow-up</strong></div><div class="job-step"><span>03</span><strong>Schedule the service</strong></div><div class="job-step"><span>04</span><strong>Collect and report</strong></div></div></aside></div></section>
+      <template id="dash-mock-tpl">
+        <div class="dash-mock">
+          <div class="dash-mock-head"><div><strong>Dashboards</strong><small>Your business at a glance</small></div><span class="dash-mock-btn">Customize</span></div>
+          <div class="dash-mock-grid">
+            <div class="dm-tile"><span class="dm-title">Revenue this month</span><span class="dm-value">$18,420</span><span class="dm-delta up">▲ 9% vs last month</span></div>
+            <div class="dm-tile"><span class="dm-title">Paid vs. not paid</span><span class="dm-split"><span><b>142</b> paid</span><span><b>18</b> not paid</span></span><span class="dm-bar"><i style="width:89%"></i><i style="width:11%"></i></span></div>
+            <div class="dm-tile"><span class="dm-title">Money owed to you</span><span class="dm-value">$3,960</span><span class="dm-sub">$1,240 past due</span></div>
+            <div class="dm-tile"><span class="dm-title">New customers this month</span><span class="dm-value">23</span><span class="dm-delta up">▲ 15% vs last month</span></div>
+            <div class="dm-tile wide"><span class="dm-title">Revenue by month</span>
+              <svg class="dm-chart" viewBox="0 0 320 120" role="img" aria-label="Revenue rising from about $9,800 to $18,400 over 12 months">
+                <g class="dm-grid"><line x1="0" y1="20" x2="320" y2="20"/><line x1="0" y1="50" x2="320" y2="50"/><line x1="0" y1="80" x2="320" y2="80"/><line x1="0" y1="110" x2="320" y2="110"/></g>
+                <polyline class="dm-line" points="10,94.5 37.3,89.3 64.6,96.2 91.9,76.3 119.2,70.3 146.5,74.6 173.8,56.5 201.1,49.5 228.4,57.3 255.7,37.5 283,33.1 310.3,20.2"/>
+                <g class="dm-dots"><circle cx="10" cy="94.5" r="3.5"/><circle cx="37.3" cy="89.3" r="3.5"/><circle cx="64.6" cy="96.2" r="3.5"/><circle cx="91.9" cy="76.3" r="3.5"/><circle cx="119.2" cy="70.3" r="3.5"/><circle cx="146.5" cy="74.6" r="3.5"/><circle cx="173.8" cy="56.5" r="3.5"/><circle cx="201.1" cy="49.5" r="3.5"/><circle cx="228.4" cy="57.3" r="3.5"/><circle cx="255.7" cy="37.5" r="3.5"/><circle cx="283" cy="33.1" r="3.5"/><circle cx="310.3" cy="20.2" r="4.5" class="dm-last"/></g>
+              </svg>
+              <span class="dm-axis"><span>Dec</span><span>Mar</span><span>Jun</span><span>Sep</span><span>Nov</span></span>
+            </div>
+            <div class="dm-tile wide"><span class="dm-title">Where customers come from</span>
+              <span class="dm-rank"><span>Referral</span><i style="width:100%"></i><b>34</b></span>
+              <span class="dm-rank"><span>Google search</span><i style="width:79%"></i><b>27</b></span>
+              <span class="dm-rank"><span>Nextdoor</span><i style="width:44%"></i><b>15</b></span>
+              <span class="dm-rank"><span>Yard sign</span><i style="width:24%"></i><b>8</b></span>
+            </div>
+          </div>
+        </div>
+      </template>
 
-      <section class="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><h2 id="faq-title">Straight answers.</h2></div><div><details><summary>What kinds of businesses is LeadGarage made for?</summary><p>Field-service businesses such as pest control, lawn care, and exterior-service companies that need customer follow-up, scheduling, and billing in one place.</p></details><details><summary>How does automatic lead status work?</summary><p>A scheduled service sets Service Scheduled. Cancelling or deleting that service returns the lead to Contact Made. Paid work moves the customer to Paid Customer, while overdue unpaid work becomes Past Due.</p></details><details><summary>Can LeadGarage handle recurring service?</summary><p>Yes. Create monthly recurring service for 1, 3, 6, 9, or 12 months, or choose a custom end date. Every visit is a separate service record with its own cost and payment state.</p></details><details><summary>How are notes organized?</summary><p>Customer Notes are editable internal-only remarks pinned to the record. Follow-Up Notes form a dated timeline for calls, results, and ongoing context.</p></details><details><summary>What happens when a customer is archived?</summary><p>The record is removed from active work without being deleted. It can be restored later with its full customer, service, payment, and note history intact.</p></details><details><summary>Is company data separated?</summary><p>Yes. LeadGarage uses real user logins and keeps each company’s records separated. Users can also change their password or log out from the side navigation.</p></details></div></div></section>
+      <section class="features" id="features" aria-labelledby="features-title"><div class="wrap"><div class="section-head reveal"><h2 id="features-title">The useful stuff. Nothing buried.</h2><p>Everything a field-service crew needs to follow up, book the work, and get paid — without the bloat of software built for someone else.</p></div><div class="feature-ledger"><article class="feature"><span class="feature-number">01</span><div><h3>Lead status that updates itself</h3><p>Book a job and the lead moves to Service Scheduled. Mark it paid and they’re a Paid Customer. Let an invoice slide and it flags Past Due. No more updating a whiteboard.</p></div></article><article class="feature"><span class="feature-number">02</span><div><h3>One-time or recurring jobs</h3><p>Book a single visit or set up monthly service for 1, 3, 6, 9, or 12 months — or pick your own end date. Every visit keeps its own price and payment.</p></div></article><article class="feature"><span class="feature-number">03</span><div><h3>Get paid, and know who hasn’t</h3><p>Record the amount and how they paid — cash, card, check, or online. Paid and Not Paid lists show exactly who still owes you and how much.</p></div></article><article class="feature"><span class="feature-number">04</span><div><h3>Dashboards you build</h3><p>Revenue, money owed, new customers, lead sources, top customers, and more. Pick the tiles you care about and see them every time you open the app.</p></div></article><article class="feature"><span class="feature-number">05</span><div><h3>Notes that stay with the customer</h3><p>Pin gate codes, pet warnings, and preferences to the record, and keep a dated follow-up timeline of every call and conversation.</p></div></article><article class="feature"><span class="feature-number">06</span><div><h3>Locked down by default</h3><p>Two-factor sign-in, duplicate-customer protection, and archive-and-restore so you never lose history. Your company’s data is kept separate from everyone else’s.</p></div></article></div></div></section>
+
+      <section class="difference wrap" id="fit" aria-labelledby="difference-title"><div class="difference-grid"><div><h2 id="difference-title">Built like a workbench, not a cockpit.</h2><p class="lead">You didn’t get into this business to fight software. LeadGarage gives you one dependable place to see who called, what the property needs, what’s on the schedule, whether it’s paid — and how the month is shaping up.</p><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Made for field-service operations</strong><p>Pest control, lawn care, and exterior-service teams can work from the same customer-centered system.</p></div></div><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Less manual status chasing</strong><p>Lead status reacts to scheduled, cancelled, deleted, paid, and past-due service activity.</p></div></div><div class="promise"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2 3 5v5c0 4.4 3 7 7 8 4-1 7-3.6 7-8V5l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m7 10 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Customer context stays intact</strong><p>Residential or commercial, one visit or a recurring series—the record carries contact, property, note, service, and billing history.</p></div></div></div><aside class="job-card" aria-label="LeadGarage workflow summary"><span class="label">A cleaner daily loop</span><blockquote>Every lead has a next move. Every service has a payment state.</blockquote><div class="job-flow"><div class="job-step"><span>01</span><strong>Find the customer</strong></div><div class="job-step"><span>02</span><strong>Record the follow-up</strong></div><div class="job-step"><span>03</span><strong>Schedule the service</strong></div><div class="job-step"><span>04</span><strong>Get paid</strong></div><div class="job-step"><span>05</span><strong>Check your numbers</strong></div></div></aside></div></section>
+
+      <section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><h2 id="faq-title">Straight answers.</h2></div><div><details><summary>What kinds of businesses is LeadGarage made for?</summary><p>Field-service businesses — pest control, lawn care, pressure washing, window and gutter cleaning, mosquito and termite, and other exterior services — that want customer follow-up, scheduling, and billing in one place.</p></details><details><summary>What can I see on the dashboard?</summary><p>Revenue this month compared with last month, money owed and past due, paid vs. not paid invoices, new and total customers, revenue and new customers by month, revenue by service, where customers come from, top customers, average job value, recurring customers, and what’s coming up this week. You choose which tiles to show and in what order.</p></details><details><summary>Does it work on my phone?</summary><p>Yes. LeadGarage runs in your web browser on your phone, tablet, or computer — nothing to install. The layout adapts to smaller screens so you can check the schedule or log a payment from the truck.</p></details><details><summary>How does automatic lead status work?</summary><p>A scheduled service sets Service Scheduled. Cancelling or deleting that service returns the lead to Contact Made. Paid work moves the customer to Paid Customer, while overdue unpaid work becomes Past Due.</p></details><details><summary>Can LeadGarage handle recurring service?</summary><p>Yes. Create monthly recurring service for 1, 3, 6, 9, or 12 months, or choose a custom end date. Every visit is a separate service record with its own cost and payment state.</p></details><details><summary>How are notes organized?</summary><p>Customer Notes are editable internal-only remarks pinned to the record. Follow-Up Notes form a dated timeline for calls, results, and ongoing context.</p></details><details><summary>What happens when a customer is archived?</summary><p>The record is removed from active work without being deleted. It can be restored later with its full customer, service, payment, and note history intact.</p></details><details><summary>Is my data secure?</summary><p>Yes. Every user has their own login, you can turn on two-factor sign-in with an authenticator app, and each company’s records are kept separate from everyone else’s. Your customer list is yours.</p></details></div></div></section>
 
       <section class="contact wrap" id="contact" aria-labelledby="contact-title"><div class="contact-grid"><div class="contact-copy"><p class="eyebrow">Get a call or email when we launch</p><h2 id="contact-title">Interested in LeadGarage?</h2><p>We’re still getting ready. Share your contact information and a little about your field-service business, and we’ll reach out by phone or email once LeadGarage is up and running.</p><a class="contact-direct" href="mailto:alex@getleadgarage.com">alex@getleadgarage.com</a></div><form class="contact-form" id="contact-form"><label class="contact-field"><span>Name</span><input id="contact-name" name="name" autocomplete="name" required /></label><label class="contact-field"><span>Company</span><input id="contact-company" name="company" autocomplete="organization" /></label><label class="contact-field"><span>Email</span><input id="contact-email" name="email" type="email" autocomplete="email" required /></label><label class="contact-field"><span>Phone</span><input id="contact-phone" name="phone" type="tel" autocomplete="tel" /></label><label class="contact-field wide"><span>What should we know?</span><textarea id="contact-message" name="message" required placeholder="Tell us about your team, current process, or the problem you want to solve."></textarea></label><label class="form-trap" aria-hidden="true"><span>Leave this field empty</span><input id="contact-honeypot" name="_honey" type="text" tabindex="-1" autocomplete="off" /></label><input type="hidden" name="_subject" value="LeadGarage launch interest" /><input type="hidden" name="_captcha" value="false" /><p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p><div class="contact-actions"><p>We’ll keep your details on the launch list and reach out once we’re up and running.</p><button class="button primary" id="contact-submit" type="submit">Send launch interest <span aria-hidden="true">→</span></button></div></form></div></section>
 
-      <section class="closing wrap" aria-labelledby="closing-title"><div class="closing-box"><h2 id="closing-title">Put every lead back in play.</h2><div><p>See how LeadGarage can organize the customer, the service, and the payment without adding more busywork.</p><a class="button" href="#contact">Get launch updates <span aria-hidden="true">→</span></a></div></div></section>
+      <section class="closing wrap" aria-labelledby="closing-title"><div class="closing-box"><h2 id="closing-title">Put every lead back in play.</h2><div><p>Organize the customer, the job, and the payment — and finally see the numbers behind your business — without adding busywork.</p><a class="button" href="#contact">Get launch updates <span aria-hidden="true">→</span></a></div></div></section>
     </main>
-    <footer class="wrap"><span class="footer-brand"><svg class="garage-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path class="roof" d="M3.5 14 18 4l14.5 10v18.5h-29Z"/><path class="door" d="M9 16.5h18v16H9Z"/><path class="slat" d="M9 22h18M9 27.5h18"/></svg><span><strong>LeadGarage</strong> · Where leads get to work.</span></span><div><a href="#workflow">Product tour</a> · <a href="#contact">Contact</a></div></footer>
+    <footer class="wrap"><span class="footer-brand"><svg class="garage-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path class="roof" d="M3.5 14 18 4l14.5 10v18.5h-29Z"/><path class="door" d="M9 16.5h18v16H9Z"/><path class="slat" d="M9 22h18M9 27.5h18"/></svg><span><strong>LeadGarage</strong> · Where leads get to work.</span></span><div><a href="#workflow">Product tour</a> · <a href="#reports">Reports</a> · <a href="#faq">FAQ</a> · <a href="#contact">Contact</a> · <span>© <span id="year">2026</span> LeadGarage</span></div></footer>
   </div>
 
   <div class="login-backdrop" id="login-backdrop" hidden>
@@ -493,7 +624,10 @@
         record: '<div class="stage-content"><div class="stage-label"><strong>Customer Record</strong><small>Service, billing, property, and note history</small></div><div class="record-real"><div class="record-top"><div class="record-avatar">MP</div><div><h4>Morgan Price</h4><small>Residential Account · General Pest Control</small><div class="record-statuses"><span class="stage-pill">Service Scheduled</span></div></div><div class="quick-actions"><span>Call</span><span>Text</span><span>Email</span></div></div><div class="record-money"><span>Total Collected from This Customer</span><strong>$290.00</strong></div><div class="record-body"><div class="detail-stack"><div class="detail"><span>Lead Source</span>Website</div><div class="detail"><span>Lead Status</span>Service Scheduled</div><div class="detail"><span>Phone</span>555-123-4567</div><div class="detail"><span>Email</span>morgan@example.com</div><div class="detail"><span>Service Address</span>Marietta, GA</div><div class="detail"><span>Property Access</span>Use side gate; dog in back yard.</div><div class="detail"><span>Next Service</span>Oct 14 · $145 · Not Paid</div></div><div class="record-notes"><h5>Customer Notes</h5><div class="pinned-mini"><small>Customer Notes · Internal-Only Remarks</small>Prefers a text before arrival. Gate code on file.</div><div class="follow-mini">Follow-Up Note</div><div class="note-mini">Add a Follow-Up Note</div><div class="timeline-item"><strong>Confirmed recurring option</strong><small>Oct 11 · 4:40 PM · Edit Follow-Up Note</small></div></div></div></div></div>',
         billing: '<div class="stage-content"><div class="stage-label"><strong>Not Paid Invoices</strong><small>Amounts follow the service record</small></div><div class="actual-shell"><div class="actual-head"><div><strong>Not Paid Invoices</strong><small>Search name, service, company…</small></div><div class="actual-actions"><span class="filter-button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 5h16l-6.5 7.5V19l-3 2v-8.5Z" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="add-button">+ Add Customer</span></div></div><div class="invoice-tabs" role="tablist" aria-label="Invoice status"><button type="button" role="tab" aria-selected="false" data-invoice-view="paid">Paid</button><button class="active" type="button" role="tab" aria-selected="true" data-invoice-view="not-paid">Not Paid</button></div><div class="invoice-summary"><div><span id="invoice-total-label">Total Outstanding</span><strong id="invoice-total">$505.00</strong></div><div><span>Service Date</span><strong style="font-size:.7rem">This Month</strong></div></div><div class="invoice-filter-line"><strong id="invoice-status-label">Not Paid</strong><span id="invoice-count">3 invoices</span></div><div id="invoice-list"><div class="agenda-row" style="padding-inline:12px"><time>Oct 14<br>8:00 AM</time><span><strong>Morgan Price</strong><small>General Pest Control</small><span class="money-line">$145.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div><div class="agenda-row" style="padding-inline:12px"><time>Oct 18<br>10:30 AM</time><span><strong>Avery Collins</strong><small>Termite Inspection</small><span class="money-line">$180.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div><div class="agenda-row" style="padding-inline:12px"><time>Oct 22<br>2:00 PM</time><span><strong>Jordan Turner</strong><small>Exterior Wash</small><span class="money-line">$180.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div></div></div></div>'
       };
-      function showView(name) { stage.innerHTML = views[name]; tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.getAttribute('data-view') === name ? 'true' : 'false'); }); }
+      var dashTemplate = document.getElementById('dash-mock-tpl');
+      views.reports = '<div class="stage-content"><div class="stage-label"><strong>Dashboards</strong><small>Reports · pick the tiles you want</small></div>' + dashTemplate.innerHTML + '</div>';
+      document.getElementById('dash-mock-slot').innerHTML = dashTemplate.innerHTML;
+      function showView(name) { stage.innerHTML = views[name];tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.getAttribute('data-view') === name ? 'true' : 'false'); }); }
       tabs.forEach(function (tab) { tab.addEventListener('click', function () { showView(tab.getAttribute('data-view')); }); });
       stage.addEventListener('click', function (event) {
         var invoiceTab = event.target.closest('[data-invoice-view]');
@@ -516,6 +650,26 @@
           : '<div class="agenda-row" style="padding-inline:12px"><time>Oct 14<br>8:00 AM</time><span><strong>Morgan Price</strong><small>General Pest Control</small><span class="money-line">$145.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div><div class="agenda-row" style="padding-inline:12px"><time>Oct 18<br>10:30 AM</time><span><strong>Avery Collins</strong><small>Termite Inspection</small><span class="money-line">$180.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div><div class="agenda-row" style="padding-inline:12px"><time>Oct 22<br>2:00 PM</time><span><strong>Jordan Turner</strong><small>Exterior Wash</small><span class="money-line">$180.00 <i class="unpaid-badge">Not Paid</i></span></span><span>›</span></div>';
       });
       showView('customers');
+
+      // Sticky header gets a soft shadow once the page scrolls.
+      var navShell = document.getElementById('nav-shell');
+      function onScroll() { navShell.classList.toggle('scrolled', window.scrollY > 8); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Gentle fade-in as sections come into view (skipped for reduced motion / old browsers).
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || reduceMotion) {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      }
+
+      document.getElementById('year').textContent = String(new Date().getFullYear());
       var menuButton = document.querySelector('.mobile-menu');
       var navLinks = document.getElementById('nav-links');
       menuButton.addEventListener('click', function () { var isOpen = navLinks.classList.toggle('open'); menuButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation'); });
